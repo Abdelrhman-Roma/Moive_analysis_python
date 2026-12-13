@@ -1,5 +1,3 @@
-Test,Outcome,Method,p-value,alpha,Cohen's d / eta2,Decision
-T1 Action vs Drama,vote_average,Welch t-test,< 0.0001,0.05,d = -0.71 (medium),Reject H0
-T2 High vs Low budget,log10(revenue),Welch t-test (log10),< 0.0001,0.05,d = 1.95 (large),Reject H0
-T3 Rating by budget group,vote_average,Kruskal-Wallis,< 0.0001,0.05,epsilon2 = 0.017 (small),Reject H0
-T4 Revenue by budget group,log10(revenue),Kruskal-Wallis,< 0.0001,0.05,epsilon2 = 0.389 (large),Reject H0
+test_id,question,method,group_sizes,group_means,statistic,p_value,alpha,effect_size,decision
+T1,Rating: Action-only vs Drama-only,Welch t-test,"Action=795; Drama=1770","Action=5.97; Drama=6.55",-15.76,< 0.0001,0.05,d = -0.71 (medium),Reject H0
+T2,log10(revenue): Low vs Medium vs High budget,Kruskal-Wallis,"Low=716; Medium=1538; High=956","Low=6.91; Medium=7.60; High=8.21",1247.48,< 0.0001,0.05,epsilon2 = 0.389 (large),Reject H0
