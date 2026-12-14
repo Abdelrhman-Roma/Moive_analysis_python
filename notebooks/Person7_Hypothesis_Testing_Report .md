@@ -14,7 +14,6 @@ Significance level: **alpha = 0.05**. If p-value < alpha we reject H0.
 
 **Assumptions:** Shapiro-Wilk p < 0.05 for both groups (not normal) and Levene p = 0.0003 (variances are different). We use Welch's t-test. The groups are large, so it is still reliable.
 
-![Rating by genre group](t1_rating_boxplot.png)
 
 ## T2: Revenue across Low, Medium and High budget movies
 
@@ -29,7 +28,6 @@ Significance level: **alpha = 0.05**. If p-value < alpha we reject H0.
 
 **Assumptions:** the data are not normal and the variances are different, so we use Welch's t-test for each pair. There are 3 tests, so we use Bonferroni: alpha = 0.05 / 3 = 0.0167.
 
-![Revenue by budget group](t2_revenue_boxplot.png)
 
 ## Results
 
