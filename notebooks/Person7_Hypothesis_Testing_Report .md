@@ -1,53 +1,48 @@
-# 9. Hypothesis Testing Report (Person 7)
+# Hypothesis Testing
 
-**Goal:** check whether differences in ratings and revenue between movie groups are real or due to chance.
-**Significance level:** alpha = 0.05.
-
-## Data used
-
-Input: `tmdb_movies_feature_engineered.csv`
-
-| Exclusion                                                            | Movies removed |
-| -------------------------------------------------------------------- | -------------- |
-| Status is not Released                                               | 8              |
-| T1: fewer than 10 votes (after the step above)                       | 405            |
-| T2: revenue or budget missing or below $1,000 (after the first step) | 1,585          |
+Significance level: **alpha = 0.05**. If p-value < alpha we reject H0.
 
 ## T1: Rating of Action-only vs Drama-only movies
 
-- **H0:** the mean rating is the same for the two groups.
-- **H1:** the mean ratings are different (two-tailed).
-- **Assumptions:** Shapiro-Wilk p < 0.0001 for both groups (not normal). Levene p = 0.0003 (unequal variances).
-- **Test:** Welch's t-test. The groups are large, so the test is reliable despite non-normality (Central Limit Theorem).
-- **Result:** t = -15.76, p < 0.0001, Cohen's d = -0.71. **Reject H0.**
-- **Meaning:** Drama-only movies are rated higher than Action-only movies (6.55 vs 5.97). The difference is medium.
+* **H0:** the mean rating is the same for the two groups.
+* **H1:** the mean ratings are different.
+
+| Group | n | Mean rating |
+|---|---|---|
+| Action only | 795 | 5.97 |
+| Drama only | 1770 | 6.55 |
+
+**Assumptions:** Shapiro-Wilk p < 0.05 for both groups (not normal) and Levene p = 0.0003 (variances are different). We use Welch's t-test. The groups are large, so it is still reliable.
+
+![Rating by genre group](t1_rating_boxplot.png)
 
 ## T2: Revenue across Low, Medium and High budget movies
 
-- **H0:** the distribution of log10(revenue) is the same in the three budget groups.
-- **H1:** at least one group is different.
-- **Budget groups:** Low: $1,000 to under $10M. Medium: $10M to under $50M. High: $50M or more.
-- **Assumptions:** Shapiro-Wilk p < 0.0001 for all groups (not normal). Levene p < 0.0001 (unequal variances).
-- **Test:** Kruskal-Wallis, used instead of ANOVA because the assumptions are not met.
-- **Result:** H = 1247.48, p < 0.0001, epsilon squared = 0.389. **Reject H0.**
-- **Pairwise comparisons:** Mann-Whitney with Bonferroni correction (alpha = 0.05 / 3). All three pairs differ.
-- **Meaning:** revenue rises from Low to Medium to High budget. The effect is large.
+* **H0:** the mean log10(revenue) of the two groups is the same.
+* **H1:** the two means are different.
 
-## Results table
+| Budget group | n | Mean log10(revenue) |
+|---|---|---|
+| Low (< $10M) | 716 | 6.91 |
+| Medium ($10M to $50M) | 1538 | 7.60 |
+| High (>= $50M) | 956 | 8.21 |
 
-| Test                         | Method         | Statistic | p-value  | Effect size      | Decision  |
-| ---------------------------- | -------------- | --------- | -------- | ---------------- | --------- |
-| T1: Action vs Drama (rating) | Welch t-test   | -15.76    | < 0.0001 | d = -0.71        | Reject H0 |
-| T2: Budget groups (revenue)  | Kruskal-Wallis | 1247.48   | < 0.0001 | epsilon2 = 0.389 | Reject H0 |
+**Assumptions:** the data are not normal and the variances are different, so we use Welch's t-test for each pair. There are 3 tests, so we use Bonferroni: alpha = 0.05 / 3 = 0.0167.
 
-## Recommendations
+![Revenue by budget group](t2_revenue_boxplot.png)
 
-- Take genre into account when comparing movie ratings.
-- Use budget group as a variable in revenue analysis and prediction.
-- These results are associations, so increasing the budget does not guarantee higher revenue.
+## Results
 
-## Limitations
+| Test | Method | t | p-value | alpha | Decision |
+|---|---|---|---|---|---|
+| Action vs Drama (rating) | Welch t-test | -15.76 | 1.67e-51 | 0.05 | Reject H0 |
+| Low vs Medium (revenue) | Welch t-test | -19.25 | 3.59e-71 | 0.0167 | Reject H0 |
+| Low vs High (revenue) | Welch t-test | -36.64 | 2.16e-189 | 0.0167 | Reject H0 |
+| Medium vs High (revenue) | Welch t-test | -27.97 | 4.10e-149 | 0.0167 | Reject H0 |
 
-- Many movies have no budget or revenue data.
-- Movies from the same franchise or director are not fully independent.
-- Association is not causation.
+## Conclusions
+
+1. **T1:** We reject H0. Drama-only movies are rated higher than Action-only movies (6.55 vs 5.97). Cohen's d = -0.71, a medium difference.
+2. **T2:** We reject H0 for all three pairs. Revenue rises from Low to Medium to High budget, so higher-budget movies usually earn more.
+
+**Limitations:** many movies have no budget or revenue data. These results show **associations, not causes**.
