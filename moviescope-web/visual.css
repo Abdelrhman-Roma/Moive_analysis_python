@@ -1,0 +1,91 @@
+:root {
+  --ink: #edf2fa;
+  --muted: #b0bed1;
+  --line: #28374b;
+  --panel: #131e2e;
+  --gold: #efc57b;
+}
+[data-testid="stAppViewContainer"] {
+  background: radial-gradient(ellipse at 45% -15%, #17263b 0%, #0b1320 46%, #0b1320 100%);
+}
+[data-testid="stHeader"] { background: transparent; height: 2.4rem; }
+[data-testid="stToolbar"], #MainMenu, footer, .stAppDeployButton { visibility: hidden; }
+[data-testid="stMainBlockContainer"], .block-container {
+  max-width: 1320px; padding: 2rem clamp(1.2rem,4vw,3.3rem) 4rem;
+}
+[data-testid="stVerticalBlock"] { gap: 1.35rem; }
+[data-testid="stHorizontalBlock"] { gap: 1.5rem; }
+.ms-brand {
+  display: flex; align-items: center; gap: 11px; margin-bottom: 4px;
+  font-size: 15px; font-weight: 730; color: var(--ink);
+}
+.ms-mark {
+  display: inline-grid; place-items: center; width: 31px; height: 31px;
+  border: 1px solid #f5d195; border-radius: 9px; background: var(--gold);
+}
+.ms-mark::after {
+  content: ""; width: 0; height: 0; margin-left: 2px;
+  border-top: 5px solid transparent; border-bottom: 5px solid transparent;
+  border-left: 8px solid #192333;
+}
+.ms-hero {
+  isolation: isolate; position: relative; overflow: hidden; min-height: 212px;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 32px clamp(24px,4vw,46px); border: 1px solid #3a465a; border-radius: 21px;
+  background: radial-gradient(ellipse at 97% 0%, #715133 0%, transparent 53%),
+              linear-gradient(106deg, #182439 5%, #222e44 70%, #323342 100%);
+}
+.ms-hero::before {
+  position: absolute; z-index: -1; content: ""; pointer-events: none;
+  width: 42%; height: 175%; top: -38%; right: 3%; transform: rotate(-16deg);
+  border: 1px solid #dcb2763b; background:
+    linear-gradient(90deg, transparent 16%, #dfa9663e 16% 16.5%, transparent 16.5% 83%, #dfa9663e 83% 83.5%, transparent 83.5%),
+    repeating-linear-gradient(0deg, transparent 0 57px, #e8b97b39 58px 59px, transparent 60px 68px);
+  border-radius: 12px; mask-image: linear-gradient(90deg, transparent, black 48%);
+}
+.ms-hero h1 {
+  margin: 0 !important; padding: 0 !important; max-width: 680px;
+  font-size: clamp(2rem,5vw,3.55rem); line-height: 1.09;
+  font-weight: 740; letter-spacing: -.055em; color: #f7f8fb;
+}
+.ms-hero p { margin: 12px 0 0; color: #cad5e4; font-size: .97rem; line-height: 1.55; max-width: 490px; }
+.ms-hero .ms-source { color: #f7d598; font-size: .74rem; font-weight: 700; margin: 0 0 11px; letter-spacing: .09em; }
+.ms-metrics {
+  display: grid; grid-template-columns: repeat(auto-fit,minmax(155px,1fr));
+  gap: clamp(12px,1.7vw,20px); margin-bottom: .15rem;
+}
+.ms-metric {
+  min-width: 0; padding: 18px 20px; min-height: 104px;
+  border: 1px solid var(--line); border-radius: 15px;
+  background: linear-gradient(144deg,#192639,#141e2d);
+}
+.ms-metric span { display: block; color: var(--muted); font-size: .81rem; line-height: 1.4; }
+.ms-metric strong {
+  color: #f5f7fc; display: block; margin-top: 7px;
+  font-size: clamp(1.17rem,2.3vw,1.85rem);
+  letter-spacing: -.035em; font-weight: 720; font-variant-numeric: tabular-nums;
+}
+[class*="st-key-panel-"], [data-testid="stVerticalBlockBorderWrapper"] > div {
+  border-color: var(--line) !important;
+  border-radius: 16px;
+}
+[class*="st-key-panel-"] { background: var(--panel); padding: 5px 8px; }
+[class*="st-key-panel-"] [data-testid="stVerticalBlock"] { gap: .8rem; }
+[data-testid="stSegmentedControl"] button { font-weight: 640; }
+.ms-hero, .ms-metric, [class*="st-key-panel-"] { box-shadow: 0 8px 24px #060b1328; }
+.ms-panel-title { color: var(--ink); font-size: 1.05rem; font-weight: 690; margin: 2px 0 0; }
+.ms-panel-note { color: var(--muted); font-size: .8rem; line-height: 1.42; margin: 4px 0 0; }
+.ms-section { margin: 8px 0 -5px; font-size: 1.34rem; font-weight: 720; letter-spacing: -.024em; }
+[data-testid="stSegmentedControl"] button, [data-testid="stDownloadButton"] button {
+  transition: background-color .16s ease, border-color .16s ease;
+}
+@media(max-width: 700px) {
+  [data-testid="stMainBlockContainer"], .block-container { padding: 1.35rem 1.05rem 2.5rem; }
+  [data-testid="stVerticalBlock"], [data-testid="stHorizontalBlock"] { gap: 1rem; }
+  .ms-hero { min-height: 174px; padding: 22px; }
+  .ms-metric { padding: 13px; min-height: 83px; }
+  .ms-metrics { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media(prefers-reduced-motion: reduce) {
+  [data-testid="stSegmentedControl"] button, [data-testid="stDownloadButton"] button { transition: none; }
+}
